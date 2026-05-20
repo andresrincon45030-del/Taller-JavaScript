@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Actividad 2.1 - Validador de Contraseñas</title>
+</head>
+<body>
+    <script>
+        // Aprendiz: Andres Felipe Rincon Parra
+        // Ficha: 3312694
+        // Actividad: 2.1 - Validador de contraseñas
+
+        function validarPassword(password) {
+            const longitudValida = password.length >= 8;
+            
+            const letras = password.split("");
+            
+            const tieneMayuscula = letras.some(caracter => caracter >= "A" && caracter <= "Z");
+            
+            const listaNumeros = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"];
+            const tieneNumero = letras.some(caracter => listaNumeros.includes(caracter));
+            
+            const listaEspeciales = ["!", "@", "#", "$", "%", "&", "*"];
+            const tieneEspecial = letras.some(caracter => listaEspeciales.includes(caracter));
+            
+            const esValida = longitudValida && tieneMayuscula && tieneNumero && tieneEspecial;
+
+            return {
+                longitudValida: longitudValida,
+                tieneMayuscula: tieneMayuscula,
+                tieneNumero: tieneNumero,
+                tieneEspecial: tieneEspecial,
+                esValida: esValida
+            };
+        }
+
+        const passwordUsuario = prompt("Ingrese la contraseña a evaluar:");
+        const resultadoValidacion = validarPassword(passwordUsuario);
+
+        console.log("Resultado detallado de la validación:", resultadoValidacion);
+    </script>
+</body>
+</html>

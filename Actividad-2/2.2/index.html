@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Actividad 2.2 - Procesamiento de Arreglos</title>
+</head>
+<body>
+    <script>
+        // Aprendiz: Andres Felipe Rincon Parra
+        // Ficha: 3312694
+        // Actividad: 2.2 - Procesamiento de arreglos
+
+        const aprendices = [
+            { nombre: "Carlos", edad: 22, nota: 4.5 },
+            { nombre: "Laura", edad: 19, nota: 3.8 },
+            { nombre: "Andrés", edad: 25, nota: 4.9 },
+            { nombre: "María", edad: 21, nota: 3.2 },
+            { nombre: "Diego", edad: 23, nota: 4.1 }
+        ];
+
+        const obtenerNombres = (lista) => lista.map(aprendiz => aprendiz.nombre);
+        console.log("1. Nombres de los aprendices:", obtenerNombres(aprendices));
+
+        const filtrarNotasAltas = (lista) => lista.filter(aprendiz => aprendiz.nota >= 4.0);
+        console.log("2. Aprendices con nota >= 4.0:", filtrarNotasAltas(aprendices));
+
+        const calcularPromedioEdad = (lista) => {
+            const sumaEdades = lista.reduce((acumulador, aprendiz) => acumulador + aprendiz.edad, 0);
+            return sumaEdades / lista.length;
+        };
+        console.log("3. Promedio de edad del grupo:", calcularPromedioEdad(aprendices));
+
+        const obtenerNotaMasAlta = (lista) => {
+            return lista.reduce((maximo, aprendiz) => aprendiz.nota > maximo.nota ? aprendiz : maximo, lista[0]);
+        };
+        console.log("4. Aprendiz con la nota más alta:", obtenerNotaMasAlta(aprendices));
+    </script>
+</body>
+</html>

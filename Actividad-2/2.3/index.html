@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Actividad 2.3 - Parámetros REST</title>
+</head>
+<body>
+    <script>
+        // Aprendiz: Andres Felipe Rincon Parra
+        // Ficha: 3312694
+        // Actividad: 2.3 - Función con rest parameters
+
+        function estadisticas(...numeros) {
+            if (numeros.length === 0) {
+                return null;
+            }
+
+            let minimo = numeros[0];
+            let maximo = numeros[0];
+            let suma = 0;
+
+            for (let i = 0; i < numeros.length; i++) {
+                const n = numeros[i];
+                if (n < minimo) {
+                    minimo = n;
+                }
+                if (n > maximo) {
+                    maximo = n;
+                }
+                suma += n;
+            }
+
+            const promedio = suma / numeros.length;
+
+            return {
+                minimo: minimo,
+                maximo: maximo,
+                promedio: promedio,
+                suma: suma
+            };
+        }
+
+        console.log("Prueba 1 (Valores mixtos):", estadisticas(5, 10, 2, 8, 15));
+        console.log("Prueba 2 (Valores negativos y cero):", estadisticas(-3, 0, 4, 12));
+        console.log("Prueba 3 (Sin argumentos):", estadisticas());
+    </script>
+</body>
+</html>

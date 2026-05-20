@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Actividad 1.2 - Calculadora Básica</title>
+</head>
+<body>
+    <script>
+        // Aprendiz: Andres Felipe Rincon Parra
+        // Ficha: 3312694
+        // Actividad: 1.2 - Calculadora básica
+
+        const sumar = (a, b) => a + b;
+        const restar = (a, b) => a - b;
+        const multiplicar = (a, b) => a * b;
+        const dividir = (a, b) => {
+            if (b === 0) {
+                return "Error: división por cero";
+            }
+            return a / b;
+        };
+
+        const numero1Texto = prompt("Ingrese el primer número:");
+        const numero2Texto = prompt("Ingrese el segundo número:");
+
+        const num1 = Number(numero1Texto);
+        const num2 = Number(numero2Texto);
+
+        console.log("Resultado Suma: " + sumar(num1, num2));
+        console.log("Resultado Resta: " + restar(num1, num2));
+        console.log("Resultado Multiplicación: " + multiplicar(num1, num2));
+        console.log("Resultado División: " + dividir(num1, num2));
+    </script>
+</body>
+</html>

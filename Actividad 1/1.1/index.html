@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Actividad 1.1 - Saludo Personalizado</title>
+</head>
+<body>
+    <script>
+        // Aprendiz: Andres Felipe Rincon Parra
+        // Ficha: 3312694
+        // Actividad: 1.1 - Saludo personalizado
+
+        function saludoPersonalizado(nombre, hora) {
+            if (hora >= 5 && hora <= 11) {
+                return "Buenos días, " + nombre;
+            } else if (hora >= 12 && hora <= 18) {
+                return "Buenas tardes, " + nombre;
+            } else {
+                return "Buenas noches, " + nombre;
+            }
+        }
+
+        const nombreUsuario = prompt("¿Cuál es tu nombre?");
+        const horaTexto = prompt("¿Qué hora es? (Ingresa un número entero de 0 a 23)");
+        const horaUsuario = Number(horaTexto);
+
+        const resultadoSaludo = saludoPersonalizado(nombreUsuario, horaUsuario);
+
+        alert(resultadoSaludo);
+        console.log(resultadoSaludo);
+    </script>
+</body>
+</html>
